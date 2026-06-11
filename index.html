@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeAI Export Desk — Phòng xuất khẩu AI cho SME Việt Nam</title>
+<meta name="description" content="AI tìm buyer thật từ dữ liệu vận đơn hải quan, outreach song ngữ 24/7, báo cáo minh bạch hằng tuần. Dùng thử miễn phí 2 tuần.">
+<style>
+:root{
+  --bg:#070d1a; --bg2:#0c1426; --card:#111c33; --line:#1e2c4a;
+  --text:#e7edf7; --muted:#8da2c0; --accent:#37b6ff; --accent2:#7c5cff;
+  --green:#2dd4a7; --pink:#ff5c8a; --grad:linear-gradient(100deg,#37b6ff,#7c5cff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+section{padding:74px 0}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.25;margin-bottom:.6rem}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem}
+.sub{color:var(--muted);max-width:680px}
+.grid{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:700;transition:.25s;cursor:pointer}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(55,182,255,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,92,255,.45)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,13,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:800;font-size:1.05rem;color:var(--text)}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links a{color:var(--muted);margin-left:22px;font-size:.92rem}
+nav .links a:hover{color:var(--text)}
+nav .links .btn{padding:9px 18px;margin-left:22px;font-size:.9rem}
+@media(max-width:760px){nav .links a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:150px 0 90px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(600px 300px at 75% 8%,rgba(124,92,255,.22),transparent),
+ radial-gradient(500px 280px at 15% 30%,rgba(55,182,255,.16),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.18;font-weight:800}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:20px 0 30px;color:var(--muted);font-size:1.08rem;max-width:520px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.8rem;color:var(--muted);margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* terminal mock */
+.term{background:#0a1322;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem}
+.term-bar{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-body{padding:16px 18px;min-height:240px;color:#b9c8e4}
+.term-body .ln{display:block;margin-bottom:7px;white-space:pre-wrap}
+.t-cmd{color:#7ee2b8}.t-dim{color:#5b6f93}.t-hit{color:#ffd479}.t-ok{color:#2dd4a7;font-weight:700}
+.cursor{display:inline-block;width:8px;height:15px;background:#7ee2b8;vertical-align:-2px;animation:pulse 1s infinite}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.55rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* pain */
+.pain .grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.pain .grid{grid-template-columns:1fr}}
+.pain .card b{display:block;font-size:1.05rem;margin:10px 0 6px}
+.pain .card .ico{font-size:1.6rem}
+.pain .card p{color:var(--muted);font-size:.95rem}
+
+/* proof */
+.proof-box{background:linear-gradient(140deg,#0e1c33,#131233);border:1px solid #27406b;border-radius:18px;padding:34px;margin-top:28px}
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.flow .node{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 20px;text-align:center}
+.flow .node b{display:block;font-size:1rem}
+.flow .node span{font-size:.8rem;color:var(--muted)}
+.flow .arr{color:var(--accent);font-size:1.5rem;font-weight:700}
+.proof-note{text-align:center;color:var(--muted);font-size:.9rem;max-width:640px;margin:0 auto}
+.proof-note b{color:var(--green)}
+
+/* steps */
+.steps .grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.steps .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps .grid{grid-template-columns:1fr}}
+.step{position:relative}
+.step .num{width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step b{display:block;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* compare */
+.tablewrap{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+td:first-child{color:var(--muted)}
+.col-us{background:rgba(55,182,255,.07)}
+th.col-us{color:var(--accent);font-weight:800}
+.yes{color:var(--green);font-weight:700}.no{color:var(--pink)}
+
+/* pricing */
+.pricing .grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+@media(max-width:860px){.pricing .grid{grid-template-columns:1fr}}
+.price-card{display:flex;flex-direction:column}
+.price-card .tag{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.price-card .price{font-size:1.9rem;font-weight:800;margin:10px 0 2px}
+.price-card .per{color:var(--muted);font-size:.85rem;margin-bottom:16px}
+.price-card ul{list-style:none;margin:0 0 22px;flex:1}
+.price-card li{padding:7px 0;color:var(--muted);font-size:.93rem;border-bottom:1px dashed var(--line)}
+.price-card li::before{content:"✓ ";color:var(--green);font-weight:700}
+.hot{border:1.5px solid var(--accent);position:relative;box-shadow:0 16px 50px rgba(55,182,255,.18)}
+.hot .pill{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.75rem;font-weight:700;padding:4px 14px;border-radius:99px}
+.guarantee{margin-top:22px;text-align:center;color:var(--muted);font-size:.95rem}
+.guarantee b{color:var(--green)}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::after{content:"+";float:right;color:var(--accent);font-size:1.2rem}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);font-size:.95rem}
+
+/* cta + footer */
+.final{background:linear-gradient(140deg,#0d1b33,#160f33);border-top:1px solid var(--line);text-align:center}
+.final h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.final .sub{margin:14px auto 30px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#5b6f93;font-size:.84rem;text-align:center}
+footer a{color:#8da2c0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">🌏 Trade<span>AI</span> Export Desk</div>
+    <div class="links">
+      <a href="#proof">Bằng chứng</a>
+      <a href="#how">Cách hoạt động</a>
+      <a href="#pricing">Bảng giá</a>
+      <a class="btn btn-main" href="https://wa.me/84335040593?text=T%C3%B4i%20mu%E1%BB%91n%20d%C3%B9ng%20th%E1%BB%AD%20Export%20Desk%202%20tu%E1%BA%A7n%20mi%E1%BB%85n%20ph%C3%AD">Dùng thử miễn phí</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge"><i></i> Nhân viên AI đang trực — phản hồi buyer 24/7</div>
+      <h1>Hàng của bạn tốt.<br>Chỉ thiếu <em>người tìm đúng buyer</em>.</h1>
+      <p>TradeAI Export Desk là phòng xuất khẩu vận hành bằng AI: tìm buyer <b>đang nhập hàng thật</b> từ dữ liệu vận đơn hải quan, chào hàng song ngữ thay bạn, theo đuổi đến khi có phản hồi — với chi phí thấp hơn 1 nhân viên.</p>
+      <a class="btn btn-main" href="https://wa.me/84335040593?text=T%C3%B4i%20mu%E1%BB%91n%20d%C3%B9ng%20th%E1%BB%AD%20Export%20Desk%202%20tu%E1%BA%A7n%20mi%E1%BB%85n%20ph%C3%AD">🚀 Dùng thử miễn phí 2 tuần</a>
+      &nbsp;&nbsp;<a class="btn btn-ghost" href="https://paulvu.github.io/tradeai-matchmaker/" target="_blank">Xem báo cáo mẫu</a>
+    </div>
+    <div class="term reveal">
+      <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b data-n="50">0</b><span>buyer thẩm định / tháng đầu</span></div>
+      <div class="stat reveal"><b data-n="24">0</b><span>giờ trực inbox mỗi ngày</span></div>
+      <div class="stat reveal"><b data-n="3">0</b><span>ngôn ngữ bản ngữ Anh–Trung–Việt</span></div>
+      <div class="stat reveal"><b>&lt;1h</b><span>tốc độ phản hồi inquiry</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap">
+    <span class="kicker reveal">Bài toán quen thuộc</span>
+    <h2 class="reveal">Xuất khẩu gián tiếp đang lấy đi 20–40% margin của bạn</h2>
+    <p class="sub reveal">Bốn cách tìm buyer phổ biến nhất của SME Việt — và lý do chúng không hiệu quả.</p>
+    <div class="grid" style="margin-top:30px">
+      <div class="card reveal"><span class="ico">🥡</span><b>Bán qua trader / thương lái</b><p>Họ biết buyer cuối, bạn thì không. Mỗi vụ bị ép giá một lần, margin nằm lại ở khâu trung gian.</p></div>
+      <div class="card reveal"><span class="ico">🌐</span><b>Alibaba Gold Supplier</b><p>50–120 triệu/năm để… ngồi chờ inquiry rác và đấu giá sống còn với hàng vạn nhà cung cấp Trung Quốc.</p></div>
+      <div class="card reveal"><span class="ico">✈️</span><b>Hội chợ quốc tế</b><p>100–300 triệu một gian hàng, đi 1–2 lần mỗi năm, không ra đơn là cụt ngân sách marketing cả năm.</p></div>
+      <div class="card reveal"><span class="ico">🧑‍💼</span><b>Tuyển nhân viên ngoại thương</b><p>Người giỏi tiếng Anh + biết tìm buyer lương 15–25 triệu và hiếm khi chịu về SME tỉnh. Nghỉ việc là mang theo cả quan hệ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="kicker reveal">Bằng chứng, không hứa hẹn</span>
+    <h2 class="reveal">Chúng tôi không "đoán" buyer.<br>Chúng tôi đọc được ai đang nhập hàng thật.</h2>
+    <p class="sub reveal">Vận đơn đường biển nhập khẩu vào Mỹ là hồ sơ công khai theo luật. Mỗi lô hàng cho biết: ai bán, ai mua, mặt hàng gì, bao nhiêu tấn, ngày nào. Ví dụ thật tra trong 2 phút:</p>
+    <div class="proof-box reveal">
+      <div class="flow">
+        <div class="node"><b>Catloi Cashew Oil</b><span>Nhà xuất khẩu · Biên Hòa, Đồng Nai 🇻🇳</span></div>
+        <div class="arr">→ 11 lô hàng →</div>
+        <div class="node"><b>Palmer International</b><span>Buyer · Hoa Kỳ 🇺🇸</span></div>
+      </div>
+      <p class="proof-note">Dữ liệu công khai từ hải quan Mỹ (CBP). Với ngành hàng của bạn, hệ thống lọc ra <b>danh sách buyer đang nhập sản phẩm tương tự</b> — kèm tần suất, sản lượng và việc họ có vừa đổi nhà cung cấp hay không. Đó là những người đáng để chào hàng nhất thế giới.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:22px" id="srcgrid">
+      <div class="card reveal" style="text-align:center"><b>🛳️ Vận đơn hải quan</b><p class="sub" style="margin:6px auto 0;font-size:.88rem">US CBP bills of lading — buyer thật, volume thật</p></div>
+      <div class="card reveal" style="text-align:center"><b>🏛️ Số liệu chính phủ</b><p class="sub" style="margin:6px auto 0;font-size:.88rem">UN Comtrade, WTO/WITS — dung lượng thị trường, thuế MFN/FTA</p></div>
+      <div class="card reveal" style="text-align:center"><b>🛡️ Hồ sơ rủi ro</b><p class="sub" style="margin:6px auto 0;font-size:.88rem">GACC, RASFF, FDA refusals — lọc đối tác có tiền sử vi phạm</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="steps">
+  <div class="wrap">
+    <span class="kicker reveal">Cách hoạt động</span>
+    <h2 class="reveal">Bạn chỉ làm một việc: nói chuyện với buyer đã quan tâm</h2>
+    <p class="sub reveal">Toàn bộ phần việc digital — AI làm. Phần cần con người thật — vẫn là bạn, vì buyer muốn bắt tay với người chủ, không phải với phần mềm.</p>
+    <div class="grid" style="margin-top:32px">
+      <div class="card step reveal"><div class="num">1</div><b>Tuần 1 — Hồ sơ & mục tiêu</b><p>Dựng company profile + catalogue tiếng Anh chuẩn thương mại. Phân tích chọn 2–3 thị trường ngon nhất cho mặt hàng của bạn (dung lượng, tăng trưởng, thuế FTA).</p></div>
+      <div class="card step reveal"><div class="num">2</div><b>50 buyer đã thẩm định</b><p>Lọc từ dữ liệu vận đơn: buyer đang nhập hàng tương tự, còn hoạt động, không nằm trong danh sách rủi ro. Xếp hạng theo độ khớp với năng lực của bạn.</p></div>
+      <div class="card step reveal"><div class="num">3</div><b>Chào hàng & theo đuổi 24/7</b><p>Email/tin nhắn cá nhân hóa từng buyer (nhắc đúng sản phẩm họ đang nhập). Follow-up lần 3, lần 5 không bỏ cuộc. Inquiry đến lúc 2h sáng — trả lời trong 1 giờ.</p></div>
+      <div class="card step reveal"><div class="num">4</div><b>Bàn giao cuộc gọi cho bạn</b><p>Buyer phản hồi → bạn nhận brief 1 trang: hồ sơ công ty họ, lịch sử nhập, giá tham chiếu, kịch bản song ngữ. Bạn gọi và chốt. Báo cáo pipeline mỗi sáng thứ Sáu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="kicker reveal">So sánh thẳng</span>
+    <h2 class="reveal">Chi phí thấp hơn một nhân viên. Năng lực của cả một phòng ban.</h2>
+    <div class="tablewrap reveal">
+      <table>
+        <tr><th></th><th>Nhân viên XNK</th><th>Môi giới</th><th>Alibaba</th><th class="col-us">TradeAI Desk</th></tr>
+        <tr><td>Chi phí / tháng</td><td>15–25 triệu</td><td>2–5% mỗi deal</td><td>4–10 triệu</td><td class="col-us"><b>8–15 triệu</b></td></tr>
+        <tr><td>Nguồn buyer</td><td>Google + quen biết</td><td>Quan hệ cá nhân</td><td class="no">Chờ inquiry</td><td class="col-us yes">Dữ liệu vận đơn thật</td></tr>
+        <tr><td>Chủ động tìm buyer</td><td>Tùy người</td><td>Tùy deal</td><td class="no">Không</td><td class="col-us yes">30–50 outreach / tháng</td></tr>
+        <tr><td>Trực phản hồi 24/7</td><td class="no">Không</td><td class="no">Không</td><td class="no">Không</td><td class="col-us yes">Có</td></tr>
+        <tr><td>Minh bạch tiến độ</td><td>Hỏi mới báo</td><td class="no">"Đang liên hệ"</td><td>Dashboard inquiry</td><td class="col-us yes">Báo cáo tuần đầy đủ</td></tr>
+        <tr><td>Nghỉ việc / biến mất</td><td class="no">Mang theo quan hệ</td><td class="no">Hết quan hệ là hết</td><td>—</td><td class="col-us yes">Data ở lại với bạn</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <span class="kicker reveal">Bảng giá</span>
+    <h2 class="reveal">Bắt đầu bằng 2 tuần miễn phí. Không hợp đồng ràng buộc.</h2>
+    <div class="grid" style="margin-top:34px">
+      <div class="card price-card reveal">
+        <span class="tag">Pilot</span>
+        <div class="price">0đ</div>
+        <div class="per">2 tuần dùng thử</div>
+        <ul>
+          <li>Phân tích 1 thị trường mục tiêu</li>
+          <li>20 buyer thẩm định từ vận đơn</li>
+          <li>10 email outreach mẫu</li>
+          <li>Báo cáo kết quả minh bạch</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/84335040593?text=T%C3%B4i%20mu%E1%BB%91n%20d%C3%B9ng%20th%E1%BB%AD%20Export%20Desk%202%20tu%E1%BA%A7n%20mi%E1%BB%85n%20ph%C3%AD" style="text-align:center">Đăng ký pilot</a>
+      </div>
+      <div class="card price-card hot reveal">
+        <span class="pill">Phổ biến nhất</span>
+        <span class="tag">Vận hành</span>
+        <div class="price">8–15 triệu</div>
+        <div class="per">mỗi tháng · tùy ngành & số thị trường</div>
+        <ul>
+          <li>30–50 outreach mới mỗi tháng</li>
+          <li>Follow-up toàn bộ pipeline</li>
+          <li>Trực inbox & inquiry 24/7, phản hồi &lt;1h</li>
+          <li>Brief song ngữ trước mỗi cuộc gọi</li>
+          <li>Báo cáo pipeline sáng thứ Sáu</li>
+        </ul>
+        <a class="btn btn-main" href="https://wa.me/84335040593?text=T%C3%B4i%20quan%20t%C3%A2m%20g%C3%B3i%20V%E1%BA%ADn%20h%C3%A0nh%20Export%20Desk" style="text-align:center">Nhận tư vấn</a>
+      </div>
+      <div class="card price-card reveal">
+        <span class="tag">Khởi động</span>
+        <div class="price">8–12 triệu</div>
+        <div class="per">một lần · tháng đầu tiên</div>
+        <ul>
+          <li>Company profile + catalogue tiếng Anh</li>
+          <li>Báo cáo chọn 2–3 thị trường mục tiêu</li>
+          <li>50 buyer thẩm định, xếp hạng độ khớp</li>
+          <li>30 email outreach cá nhân hóa</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/84335040593?text=T%C3%B4i%20quan%20t%C3%A2m%20g%C3%B3i%20Kh%E1%BB%9Fi%20%C4%91%E1%BB%99ng%20Export%20Desk" style="text-align:center">Tìm hiểu thêm</a>
+      </div>
+    </div>
+    <p class="guarantee reveal">🛡️ <b>Cam kết KPI:</b> tháng đầu không đạt 50 buyer thẩm định + tối thiểu 5 phản hồi quan tâm → <b>tháng kế tiếp miễn phí</b>.</p>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="kicker reveal">Câu hỏi thường gặp</span>
+    <h2 class="reveal" style="margin-bottom:26px">Hỏi nhanh — đáp thật</h2>
+    <details class="reveal"><summary>Tôi không giỏi tiếng Anh, có dùng được không?</summary><p>Được, miễn công ty có 1 người dám nghe điện nói chuyện cơ bản. Toàn bộ email, báo giá, kịch bản gọi — AI soạn song ngữ sẵn, bạn chỉ đọc và xác nhận. Buyer Trung Quốc thì đàm phán chủ yếu qua WeChat dạng chữ, AI xử lý được gần hết.</p></details>
+    <details class="reveal"><summary>Dữ liệu buyer lấy ở đâu, có hợp pháp không?</summary><p>Hoàn toàn hợp pháp: vận đơn nhập khẩu đường biển vào Mỹ là hồ sơ công khai theo luật Mỹ; số liệu thị trường từ UN Comtrade/WTO; hồ sơ rủi ro từ các cơ quan quản lý (GACC, RASFF, FDA). Chúng tôi không dùng dữ liệu trôi nổi không rõ nguồn.</p></details>
+    <details class="reveal"><summary>Ngành hàng nào phù hợp nhất?</summary><p>Nông sản & thực phẩm chế biến (sấy, đông lạnh, gia vị, điều, cà phê), gỗ nội thất, thủ công mỹ nghệ. Điều kiện: có chứng chỉ tối thiểu (HACCP/GlobalGAP/FDA registration) và năng lực sản xuất ổn định quanh năm.</p></details>
+    <details class="reveal"><summary>Tỷ lệ buyer phản hồi thực tế là bao nhiêu?</summary><p>Cold outreach B2B trung bình đạt 3–8% phản hồi — chúng tôi nói số thật thay vì hứa hẹn. Khác biệt của chúng tôi: chỉ chào những buyer <b>đang nhập hàng tương tự</b>, nên mỗi phản hồi là một cơ hội thật, và KPI được cam kết bằng điều khoản hoàn phí.</p></details>
+    <details class="reveal"><summary>AI có thay tôi ký hợp đồng hay nhận tiền không?</summary><p>Không. AI làm 100% phần việc digital (tìm, thẩm định, chào hàng, theo đuổi, chuẩn bị tài liệu). Quyết định giá, ký kết, thanh toán luôn thuộc về bạn — đó là nguyên tắc của chúng tôi.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">2 tuần nữa, bạn có thể đang đọc<br>danh sách 20 buyer đầu tiên của mình.</h2>
+    <p class="sub reveal">Pilot miễn phí, không cần thẻ, không hợp đồng ràng buộc. Chỉ cần mô tả mặt hàng — phần còn lại để nhân viên AI lo.</p>
+    <a class="btn btn-main reveal" style="font-size:1.05rem;padding:16px 36px" href="https://wa.me/84335040593?text=T%C3%B4i%20mu%E1%BB%91n%20d%C3%B9ng%20th%E1%BB%AD%20Export%20Desk%202%20tu%E1%BA%A7n%20mi%E1%BB%85n%20ph%C3%AD">💬 Nhắn WhatsApp cho TradeAI ngay</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    TradeAI Export Desk · một sản phẩm của <b>koi fleet</b> · <a href="https://paulvu.github.io/tradeai-matchmaker/" target="_blank">Báo cáo thị trường mẫu</a><br>
+    Dữ liệu: UN Comtrade · US CBP · WTO/WITS · GACC · RASFF · FDA — thông tin mang tính tham khảo thương mại, không phải tư vấn đầu tư.
+  </div>
+</footer>
+
+<script>
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// animated counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,n=+el.dataset.n;let t0=null;
+  const tick=ts=>{if(!t0)t0=ts;const p=Math.min((ts-t0)/1200,1);
+    el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+
+// terminal typing demo
+const lines=[
+ ['t-cmd','$ tradeai find-buyers --product "hạt điều rang" --market US'],
+ ['t-dim','▸ Quét vận đơn hải quan Mỹ (CBP)… 1.284 lô hàng khớp'],
+ ['t-dim','▸ Lọc forwarder & buyer ngừng hoạt động… còn 73 công ty'],
+ ['t-dim','▸ Đối chiếu hồ sơ rủi ro FDA / RASFF… loại 4'],
+ ['t-hit','✓ Palmer International — 11 lô / 12 tháng — đang nhập từ Đồng Nai'],
+ ['t-hit','✓ [Buyer #2] — 28 lô / 12 tháng — vừa đổi nhà cung cấp ⚡'],
+ ['t-hit','✓ [Buyer #3] — 9 lô / 12 tháng — mùa cao điểm Q4'],
+ ['t-dim','▸ Soạn 30 email chào hàng cá nhân hóa (EN)…'],
+ ['t-ok','✓ Hoàn tất: 50 buyer thẩm định + outreach sẵn sàng — 14 phút'],
+];
+const term=document.getElementById('term');let li=0,ci=0,cur=null;
+function type(){
+  if(li>=lines.length){term.insertAdjacentHTML('beforeend','<span class="ln t-cmd">$ <span class="cursor"></span></span>');return}
+  const [cls,txt]=lines[li];
+  if(ci===0){cur=document.createElement('span');cur.className='ln '+cls;term.appendChild(cur)}
+  cur.textContent=txt.slice(0,++ci);
+  if(ci>=txt.length){li++;ci=0;setTimeout(type,lines[li-1][0]==='t-cmd'?500:260)}
+  else setTimeout(type,txt.length>60?9:16);
+}
+setTimeout(type,600);
+</script>
+</body>
+</html>
